@@ -11,22 +11,22 @@ MecanumDrive::MecanumDrive(int motors) : MotorControl(motors), motor1(1), motor2
 
 void MecanumDrive::SetMotors(float omega, float xvel, float yvel)
 {
-    float FL = 0, FR = 0, BL = 0, BR = 0;
+    float frontLeft = 0, frontRight = 0, backLeft = 0, backRight = 0;
     float L1 = 0.2794, L2 = 0.3937, r = 0.1016;
     float Ls = L1 + L2;
     float divisor = 150;
 
-    FL = (1 / r) * (xvel - yvel - (Ls * omega)) * RPM_CONVERT;
-    FR = (1 / r) * (xvel + yvel + (Ls * omega)) * RPM_CONVERT;
-    BL = (1 / r) * (xvel + yvel - (Ls * omega)) * RPM_CONVERT;
-    BR = (1 / r) * (xvel - yvel + (Ls * omega)) * RPM_CONVERT;
+    frontLeft = (1 / r) * (xvel - yvel - (Ls * omega)) * RPM_CONVERT;
+    frontRight = (1 / r) * (xvel + yvel + (Ls * omega)) * RPM_CONVERT;
+    backLeft = (1 / r) * (xvel + yvel - (Ls * omega)) * RPM_CONVERT;
+    backRight = (1 / r) * (xvel - yvel + (Ls * omega)) * RPM_CONVERT;
 
 
-    SetMotorPower(FRONT_LEFT, FL/divisor);
-    SetMotorPower(FRONT_RIGHT, FR/divisor);
+    SetMotorPower(FRONT_LEFT, frontLeft/divisor);
+    SetMotorPower(FRONT_RIGHT, frontRight/divisor);
 
-    SetMotorPower(BACK_LEFT, BL/divisor);
-    SetMotorPower(BACK_RIGHT, BR/divisor);
+    SetMotorPower(BACK_LEFT, backLeft/divisor);
+    SetMotorPower(BACK_RIGHT, backRight/divisor);
 }
 
 void MecanumDrive::SetMotorPower(int CAN_ID, double val)
