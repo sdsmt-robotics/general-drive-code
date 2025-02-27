@@ -20,10 +20,10 @@ class MecanumDrive : public MotorControl
         SparkMax motor3;
         SparkMax motor4;
 
-        int FRONT_LEFT = 3;
-        int FRONT_RIGHT = 4;
-        int BACK_LEFT = 2;
-        int BACK_RIGHT = 1;
+        int FRONT_LEFT = 1;
+        int FRONT_RIGHT = 2;
+        int BACK_LEFT = 3;
+        int BACK_RIGHT = 4;
 };
 
 #endif

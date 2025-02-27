@@ -25,7 +25,7 @@ void MecanumDrive::SetMotors(float omega, float xvel, float yvel)
     SetMotorPower(FRONT_LEFT, frontLeft/divisor);
     SetMotorPower(FRONT_RIGHT, frontRight/divisor);
 
-    SetMotorPower(BACK_LEFT, backLeft/divisor);
+    SetMotorPower(BACK_LEFT, -backLeft/divisor);
     SetMotorPower(BACK_RIGHT, backRight/divisor);
 }
 

@@ -1,5 +1,6 @@
 #include "canfunc.h"
 #include "globals.h"
+#include <SPI.h>
 
 //SparkMax motor(MTR_CAN_ID);
 
@@ -8,10 +9,12 @@
 
 #ifdef USE_SPI
 mcp2515_can CAN(CAN_CS_PIN);
+// SPIClass test(VSPI);
 
 
 // Initialization function for the CAN module.
 bool canInit() {
+    // CAN.setSPI(&test);
     return CAN.begin(CAN_1000KBPS, MCP_16MHz) == CAN_OK;
 }
 

@@ -7,7 +7,7 @@
 
 #include "SparkMax.h"
 #ifdef USE_SPI
-    #include <SPI.h>
+    // #include <SPI.h>
     #include <mcp_can.h>
     #include <mcp2515_can.h>
 #else
